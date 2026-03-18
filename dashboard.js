@@ -1,10 +1,15 @@
 const dashboardScreen = `
 <main class="flex-1 flex flex-col h-full overflow-hidden bg-background-light dark:bg-background-dark">
     <!-- Fixed Header -->
-    <header class="h-20 flex md:items-center justify-between px-8 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shrink-0 sticky top-0 z-20">
-        <div>
-            <h2 class="text-xl font-black text-slate-900 dark:text-white uppercase tracking-tight">Dashboard Overview</h2>
-            <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest leading-none">Business Performance Tracking</p>
+    <header class="h-20 flex md:items-center justify-between px-4 md:px-8 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shrink-0 sticky top-0 z-20">
+        <div class="flex items-center gap-4">
+            <button class="md:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400" onclick="toggleSidebar()">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+            <div>
+                <h2 class="text-xl font-black text-slate-900 dark:text-white uppercase tracking-tight">Dashboard Overview</h2>
+                <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest leading-none">Business Performance Tracking</p>
+            </div>
         </div>
         <div class="flex items-center gap-3">
             <span class="text-xs font-bold text-slate-400 uppercase tracking-widest hidden md:block">Filter:</span>
@@ -27,9 +32,9 @@ const dashboardScreen = `
     </header>
 
     <!-- Scrollable Content -->
-    <div class="flex-1 overflow-y-auto p-8 space-y-8">
+    <div class="flex-1 overflow-y-auto p-4 md:p-8 space-y-4 md:space-y-8">
         <!-- Metric Cards Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
             <!-- Revenue Card -->
             <div class="bg-[#2497d3] p-6 rounded-xl border border-[#2497d3] shadow-md text-white">
                 <div class="flex justify-between items-start mb-4">
@@ -69,7 +74,7 @@ const dashboardScreen = `
         </div>
 
         <!-- Middle Section: Trends & Reports -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-8">
             <!-- Chart Card -->
             <div class="lg:col-span-2 bg-white dark:bg-slate-900/50 p-6 rounded-xl border-2 border-[#3856a3]/10 shadow-md">
                 <div class="flex justify-between items-center mb-6">

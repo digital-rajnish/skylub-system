@@ -4,6 +4,9 @@ const createQuotationScreen = `
     <!-- Header -->
     <header class="h-20 flex items-center justify-between px-8 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-20">
         <div class="flex items-center gap-4 flex-1">
+            <button class="md:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400" onclick="toggleSidebar()">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
             <h2 class="text-xl font-black text-slate-900 dark:text-white uppercase tracking-tight">Create Quotation</h2>
             <div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-800 mx-4 hidden lg:block"></div>
             <div class="max-w-md w-full relative hidden lg:block">

@@ -67,9 +67,12 @@
 <body
     class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased overflow-hidden">
     <div id="app-root" class="flex h-screen w-full overflow-hidden">
-        <!-- Persistent Sidebar -->
+        <!-- Mobile Sidebar Backdrop -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/50 z-40 hidden md:hidden backdrop-blur-sm" onclick="toggleSidebar()"></div>
+
+        <!-- Responsive Sidebar -->
         <aside id="main-sidebar"
-            class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col shrink-0 hidden shadow-sm">
+            class="fixed inset-y-0 left-0 z-50 w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col shrink-0 -translate-x-full md:translate-x-0 md:relative transition-transform duration-300 ease-in-out shadow-xl md:shadow-none">
             <div class="h-20 p-6 flex items-center justify-center border-b border-slate-100 shrink-0">
                 <img src="logo.png" alt="SKYLUB System" class="h-[50px] w-auto">
             </div>
@@ -142,17 +145,17 @@
     </div>
 
     <!-- Screen Data (Cache-busted) -->
-    <script src="login.js?v=1773856100090"></script>
-    <script src="dashboard.js?v=1773856100090"></script>
-    <script src="invoices.js?v=1773856100090"></script>
-    <script src="create_invoice.js?v=1773856100090"></script>
-    <script src="create_quotation.js?v=1773856100090"></script>
-    <script src="create_client.js?v=177385610009090"></script>
-    <script src="quotations.js?v=1773856100090"></script>
-    <script src="clients.js?v=1773856100090"></script>
-    <script src="settings.js?v=1773856100090"></script>
-    <script src="reports.js?v=1773856100090"></script>
-    <script src="inventory.js?v=1773856100090"></script>
+    <script src="login.js?v=1773856100100"></script>
+    <script src="dashboard.js?v=1773856100100"></script>
+    <script src="invoices.js?v=1773856100100"></script>
+    <script src="create_invoice.js?v=1773856100100"></script>
+    <script src="create_quotation.js?v=1773856100100"></script>
+    <script src="create_client.js?v=1773856100100"></script>
+    <script src="quotations.js?v=1773856100100"></script>
+    <script src="clients.js?v=1773856100100"></script>
+    <script src="settings.js?v=1773856100100"></script>
+    <script src="reports.js?v=1773856100100"></script>
+    <script src="inventory.js?v=1773856100100"></script>
     <!-- PDF Generation Library -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <!-- Chart.js for trends -->
@@ -202,7 +205,27 @@
                 if (route === 'reports') {
                     initReportsCharts();
                 }
+
+                // Close sidebar on mobile after navigation
+                if (window.innerWidth < 768) {
+                    closeSidebar();
+                }
             }
+        }
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('-translate-x-full');
+            document.getElementById('sidebar-overlay').classList.toggle('hidden');
+        }
+
+        function closeSidebar() {
+            sidebar.classList.add('-translate-x-full');
+            document.getElementById('sidebar-overlay').classList.add('hidden');
+        }
+
+        function openSidebar() {
+            sidebar.classList.remove('-translate-x-full');
+            document.getElementById('sidebar-overlay').classList.remove('hidden');
         }
 
         function updateActiveNavItem(route) {

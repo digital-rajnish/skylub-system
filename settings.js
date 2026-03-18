@@ -2,7 +2,10 @@ const settingsScreen = `
 <main class="flex-1 flex flex-col min-w-0 bg-background-light dark:bg-background-dark">
     <!-- Header -->
     <header class="h-20 flex items-center justify-between px-8 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-4">
+            <button class="md:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400" onclick="toggleSidebar()">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
             <h2 class="text-xl font-black text-slate-900 dark:text-white uppercase tracking-tight">Company Settings</h2>
         </div>
     </header>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>SKYLUB Pro | Invoice & Quotation Tool</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3856a3",
+                        "secondary": "#2497d3",
+                        "accent": "#dd343a",
+                        "warning": "#fbcc36",
+                        "brand-red": "#dd343a",
+                        "brand-blue": "#2497d3",
+                        "brand-yellow": "#fbcc36",
+                        "brand-darkblue": "#3856a3",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "sans": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        #app-root {
+            min-height: 100vh;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased overflow-hidden">
+    <div id="app-root" class="flex h-screen w-full overflow-hidden">
+        <!-- Persistent Sidebar -->
+        <aside id="main-sidebar"
+            class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col shrink-0 hidden shadow-sm">
+            <div class="h-20 p-6 flex items-center justify-center border-b border-slate-100 shrink-0">
+                <img src="logo.png" alt="SKYLUB System" class="h-[50px] w-auto">
+            </div>
+            <nav class="flex-1 px-4 pt-6 space-y-1">
+                <a id="nav-dashboard"
+                    class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 transition-colors cursor-pointer"
+                    onclick="navigateTo('dashboard')">
+                    <span class="material-symbols-outlined">grid_view</span>
+                    <span>Dashboard</span>
+                </a>
+                <a id="nav-quotations"
+                    class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 transition-colors cursor-pointer"
+                    onclick="navigateTo('quotations')">
+                    <span class="material-symbols-outlined">history_edu</span>
+                    <span>Quotations</span>
+                </a>
+                <a id="nav-invoices"
+                    class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 transition-colors cursor-pointer"
+                    onclick="navigateTo('invoices')">
+                    <span class="material-symbols-outlined">receipt_long</span>
+                    <span>Invoices</span>
+                </a>
+                <a id="nav-clients"
+                    class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 transition-colors cursor-pointer"
+                    onclick="navigateTo('clients')">
+                    <span class="material-symbols-outlined">badge</span>
+                    <span>Clients</span>
+                </a>
+                <a id="nav-reports"
+                    class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 transition-colors cursor-pointer"
+                    onclick="navigateTo('reports')">
+                    <span class="material-symbols-outlined">insights</span>
+                    <span>Reports</span>
+                </a>
+                <a id="nav-inventory"
+                    class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 transition-colors cursor-pointer"
+                    onclick="navigateTo('inventory')">
+                    <span class="material-symbols-outlined">inventory</span>
+                    <span>Inventory</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-3 text-[10px] uppercase font-bold tracking-widest text-[#3856a3]">Preferences</p>
+                </div>
+                <a id="nav-settings"
+                    class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 transition-colors cursor-pointer"
+                    onclick="navigateTo('settings')">
+                    <span class="material-symbols-outlined">manufacturing</span>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            <div class="p-4 border-t border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-3 p-2 cursor-pointer" onclick="navigateTo('login')">
+                    <div
+                        class="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
+                        JD</div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-semibold truncate text-slate-800">John Doe</p>
+                        <p class="text-xs text-slate-400 truncate">Log Out</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div id="app-content" class="flex-1 flex flex-col overflow-y-auto w-full bg-[#7ecaeb]/5">
+            <div class="flex items-center justify-center h-screen">
+                <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen Data (Cache-busted) -->
+    <script src="login.js?v=1773856100090"></script>
+    <script src="dashboard.js?v=1773856100090"></script>
+    <script src="invoices.js?v=1773856100090"></script>
+    <script src="create_invoice.js?v=1773856100090"></script>
+    <script src="create_quotation.js?v=1773856100090"></script>
+    <script src="create_client.js?v=177385610009090"></script>
+    <script src="quotations.js?v=1773856100090"></script>
+    <script src="clients.js?v=1773856100090"></script>
+    <script src="settings.js?v=1773856100090"></script>
+    <script src="reports.js?v=1773856100090"></script>
+    <script src="inventory.js?v=1773856100090"></script>
+    <!-- PDF Generation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Chart.js for trends -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="pdf_generator.js"></script>
+
+    <!-- App Router -->
+    <script>
+        const appContent = document.getElementById('app-content');
+        const sidebar = document.getElementById('main-sidebar');
+
+        const routes = {
+            'login': () => loginScreen,
+            'dashboard': () => dashboardScreen,
+            'invoices': () => invoicesScreen,
+            'create-invoice': () => createInvoiceScreen,
+            'create-quotation': () => createQuotationScreen,
+            'create-client': () => createClientScreen,
+            'quotations': () => quotationsScreen,
+            'clients': () => clientsScreen,
+            'settings': () => settingsScreen,
+            'reports': () => reportsScreen,
+            'inventory': () => inventoryScreen
+        };
+
+        function navigateTo(route) {
+            console.log('Navigating to:', route);
+            if (routes[route]) {
+                const screenHTML = routes[route]();
+
+                // Toggle Sidebar Visibility
+                if (route === 'login') {
+                    sidebar.classList.add('hidden');
+                } else {
+                    sidebar.classList.remove('hidden');
+                    updateActiveNavItem(route);
+                }
+
+                appContent.innerHTML = screenHTML;
+                window.location.hash = route;
+                attachEventListeners();
+
+                // Initialize charts
+                if (route === 'dashboard') {
+                    initTrendChart();
+                }
+                if (route === 'reports') {
+                    initReportsCharts();
+                }
+            }
+        }
+
+        function updateActiveNavItem(route) {
+            // Remove active style from all
+            document.querySelectorAll('#main-sidebar nav a').forEach(el => {
+                el.classList.remove('bg-primary', 'text-white', 'font-bold', 'shadow-md');
+                el.classList.add('text-slate-600', 'hover:bg-slate-100');
+            });
+
+            // Add active style to current
+            const activeNav = document.getElementById(`nav-${route}`);
+            if (activeNav) {
+                activeNav.classList.add('bg-primary', 'text-white', 'font-bold', 'shadow-md');
+                activeNav.classList.remove('text-slate-600', 'hover:bg-slate-100');
+            }
+        }
+
+        function attachEventListeners() {
+            // Re-attach listeners for all external buttons and links (not in sidebar)
+            document.querySelectorAll('#app-content [onclick^="navigateTo"]').forEach(el => {
+                const route = el.getAttribute('onclick').match(/'([^']+)'/)[1];
+                el.onclick = (e) => {
+                    e.preventDefault();
+                    if (el.innerText.toLowerCase().includes('send')) {
+                        alert('Success! Document has been sent to the client via Email.');
+                    }
+                    navigateTo(route);
+                };
+            });
+
+            // Handle login form submission
+            const loginForm = document.querySelector('form');
+            if (loginForm && window.location.hash === '#login') {
+                loginForm.onsubmit = (e) => {
+                    e.preventDefault();
+                    navigateTo('dashboard');
+                };
+            }
+        }
+
+        window.addEventListener('hashchange', () => {
+            const route = window.location.hash.replace('#', '') || 'login';
+            navigateTo(route);
+        });
+
+        // Initial Load
+        window.addEventListener('load', () => {
+            const initialRoute = window.location.hash.replace('#', '') || 'login';
+            navigateTo(initialRoute);
+        });
+
+        function toggleCustomDate(select) {
+            const container = select.parentElement.querySelector('.custom-date-inputs');
+            if (!container) return;
+            if (select.value === 'Custom Range') {
+                container.classList.remove('hidden');
+                container.classList.add('flex');
+            } else {
+                container.classList.add('hidden');
+                container.classList.remove('flex');
+            }
+        }
+    </script>
+</body>
+
+</html>
